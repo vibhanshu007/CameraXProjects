@@ -41,7 +41,7 @@ fun CameraView() {
     val lifecycleOwner = LocalLifecycleOwner.current
     val outputDirectory = remember { getOutputDirectory(context) }
 
-    var lensFacing by rememberSaveable { mutableStateOf(CameraSelector.LENS_FACING_BACK) }
+    var lensFacing by rememberSaveable { mutableIntStateOf(CameraSelector.LENS_FACING_BACK) }
 
     var imageCapture by remember { mutableStateOf<ImageCapture?>(null) }
 

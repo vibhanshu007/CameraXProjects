@@ -6,16 +6,24 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.vibs.blueprint.cameraxdemo.ui.theme.CameraXDemoTheme
 
 private val REQUIRED_PERMISSIONS = arrayOf(android.Manifest.permission.CAMERA)
 private const val REQUEST_CODE_PERMISSIONS = 10
+// Store the scanned result
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,7 +32,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             CameraXDemoTheme {
                 if (allPermissionsGranted()) {
-                    setContent { CameraView() }
+                    setContent {
+                        //CameraView()
+                        MainScreen()
+                    }
                 } else {
                     ActivityCompat.requestPermissions(
                         this,
@@ -46,7 +57,10 @@ class MainActivity : ComponentActivity() {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == REQUEST_CODE_PERMISSIONS) {
             if (allPermissionsGranted()) {
-                setContent { CameraView() }
+                setContent {
+                    //CameraView()
+                    MainScreen()
+                }
             } else {
                 Toast.makeText(this, "Permissions not granted.", Toast.LENGTH_SHORT).show()
                 finish()
@@ -56,17 +70,21 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
+fun MainScreen() {
+    // Store the scanned result
+    var scannedResult by rememberSaveable { mutableStateOf("") }
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    CameraXDemoTheme {
+    // QR Scanner UI
+    QRScannerView()
 
+    // Show scanned result as a snackbar or below the camera preview
+    if (scannedResult.isNotEmpty()) {
+        Text(
+            text = "Scanned: $scannedResult",
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            style = MaterialTheme.typography.bodyLarge
+        )
     }
 }

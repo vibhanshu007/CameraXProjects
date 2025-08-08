@@ -57,10 +57,14 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 
+    // CameraX
     val camerax = "1.4.2"
     implementation ("androidx.camera:camera-core:${camerax}")
     implementation ("androidx.camera:camera-camera2:${camerax}")
     implementation ("androidx.camera:camera-lifecycle:${camerax}")
     implementation ("androidx.camera:camera-view:${camerax}")
     implementation ("androidx.camera:camera-video:${camerax}")
+
+    // MLKit Barcode Scanning
+    implementation("com.google.mlkit:barcode-scanning:17.3.0")
 }
